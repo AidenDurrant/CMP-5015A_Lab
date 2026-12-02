@@ -2,7 +2,7 @@
 
 ## This week's worksheet
 
-**[Week 10: Templates and lambdas](rocketsim/docs/worksheets/week10.md)**
+**[Week 11: Errors and serialisation](rocketsim/docs/worksheets/week11.md)**
 
 ---
 
@@ -24,6 +24,7 @@
 | 8 | [Classes in depth](rocketsim/docs/worksheets/week08.md) | Constructors, RAII, the rule of three, operators, inheritance |
 | 9 | [Collections](rocketsim/docs/worksheets/week09.md) | `vector`, `map`, `<algorithm>` and lambdas |
 | 10 | [Templates and lambdas](rocketsim/docs/worksheets/week10.md) | Function templates, class templates, `static_assert`, lambdas and captures |
+| 11 | [Errors and serialisation](rocketsim/docs/worksheets/week11.md) | Text streams, `istringstream`, exceptions and custom exception types, with binary files and RTTI in the Hard tier |
 
 ---
 
@@ -54,6 +55,7 @@ Each week's solution is released before the next lab. If you missed a week, copy
 | 7 | [SOLUTION.md](rocketsim-solutions/week07/SOLUTION.md) | [src/](rocketsim-solutions/week07/src) |
 | 8 | [SOLUTION.md](rocketsim-solutions/week08/SOLUTION.md) | [src/](rocketsim-solutions/week08/src) |
 | 9 | [SOLUTION.md](rocketsim-solutions/week09/SOLUTION.md) | [src/](rocketsim-solutions/week09/src) |
+| 10 | [SOLUTION.md](rocketsim-solutions/week10/SOLUTION.md) | [src/](rocketsim-solutions/week10/src) |
 
 ---
 

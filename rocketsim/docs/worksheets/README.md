@@ -9,8 +9,8 @@ Over six weeks you build **one** program, `rocketsim`: a 2-D rocket flight simul
 | 7 | [Get Flying](week07.md) | References, strings, streams, `new` / `delete` |
 | 8 | [Classes in depth](week08.md) | Constructors, RAII, the rule of three, operators, inheritance |
 | 9 | [Collections](week09.md) | `vector`, `map`, `<algorithm>`, lambdas |
-| 10 | [Generics and ownership](week10.md) | Templates, `unique_ptr`, `shared_ptr`, move semantics |
-| 11 | [Serialisation and errors](week11.md) | Streams, binary I/O, exceptions, RTTI |
+| 10 | [Templates and lambdas](week10.md) | Function templates, class templates, `static_assert`, lambdas and captures |
+| 11 | [Serialisation and errors](week11.md) | Text streams, `istringstream`, exceptions and custom exception types, with binary files and RTTI in the Hard tier |
 | 12 | [Threads](week12.md) | `std::thread`, mutexes, atomics, `async`/`future`, condition variables |
 
 For what every file and function in the starter does, see the [code reference](../code-reference/README.md).

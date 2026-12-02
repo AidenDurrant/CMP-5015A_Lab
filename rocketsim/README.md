@@ -45,7 +45,9 @@ to set the working directory so `launch.txt` is found, see
 in the week 7 worksheet. For the week 9 fleet, put one `--launch` option per
 rocket in **Program arguments**, for example
 `--launch launch.txt --launch launch_b.txt`. For week 10, use
-`--launch launch.txt --launch launch_twostage.txt --events`.
+`--launch launch.txt --launch launch_twostage.txt --events`. For week 11, the
+error tests use `--launch missing.txt`, and the hard tier adds
+`--forces forces.txt`.
 
 To build without the live window in CLion, open **Settings → Build,
 Execution, Deployment → CMake** and add `-DROCKETSIM_LIVE=OFF` to
@@ -74,6 +76,9 @@ Then:
     ./build/rocketsim --out test  # week 7 hard task, writes test.svg and test.csv
     ./build/rocketsim --launch launch.txt --launch launch_b.txt   # week 9 fleet
     ./build/rocketsim --launch launch.txt --launch launch_twostage.txt --events   # week 10
+    ./build/rocketsim --launch missing.txt; echo $?   # week 11 easy, one error line, then 1
+    ./build/rocketsim --launch launch.txt --launch broken.txt --launch launch_b.txt   # week 11 medium
+    ./build/rocketsim --launch launch.txt --forces forces.txt   # week 11 hard
 
 The week 9 fleet takes one `--launch` option per rocket, flies them all on one
 plot and prints a ranking by apogee. `launch_b.txt` is a second launch file you
@@ -95,6 +100,20 @@ launches, a black box line at each touchdown, the ranking, and the mission
 control counts. `launch_twostage.txt` is your two stage launch file from week
 9, with `engine = liquid` added.
 
+From week 11 every run also writes `flight.log` (and `flight.bin` in the hard
+tier), and a bad launch file stops the program with one readable error line
+and exit status 1, instead of crashing. The week 11 medium run above has a
+corrupt file in the middle (`broken.txt`, which you break by hand), so that
+file is skipped with its line number and the other two rockets fly. A
+`forces.txt` file (hard) lists one force per line:
+
+    gravity
+    thrust
+    drag
+
+With `--events`, week 11 also prints `throttle skipped: solid motor` when the
+throttle event meets a solid motor.
+
 On Windows the executable is `build\Debug\rocketsim.exe`. In CLion, follow
 [Build and run in CLion](#build-and-run-in-clion) above instead.
 
@@ -110,9 +129,9 @@ opens in any browser.
 | File | Status | What it is |
 | --- | --- | --- |
 | `src/main.cpp` | given | Command line, builds a `Rocket`, runs `simulate`, saves the plot |
-| `src/vec2.h` | given | `Vec2` struct and free functions `add`, `scale`, `length`, ... |
+| `src/vec2.h` | given | `Vec2` struct and free functions `add`, `scale`, `length`, ... Week 11 (hard) marks the operators `noexcept` |
 | `src/rocket.h` | given | `Rocket` struct with the design parameters and flight state. It becomes a class in week 8 and gains a list of stages in week 9 |
-| `src/rocket.cpp` | **you create, week 8** | The member functions of the `Rocket` class |
+| `src/rocket.cpp` | **you create, week 8** | The member functions of the `Rocket` class. Week 11 checks the spec in the constructor and throws |
 | `src/physics.h` | given | Declarations of the force functions and `step`. Deleted in week 10, replaced by `atmosphere.h` |
 | `src/physics.cpp` | **TODO week 7** | The physics. Every function starts as a stub. Week 9 feeds the wind profile into drag. Deleted in week 10 |
 | `src/wind.h` | **you create, week 9 (medium)** | The wind profile and `windAt`. Deleted in week 10, replaced by `atmosphere.h` |
@@ -120,16 +139,18 @@ opens in any browser.
 | `src/history.h` | **you create, week 10 (medium)** | The `History<T, N>` black box class template |
 | `src/atmosphere.h/.cpp` | **you create, week 10 (medium)** | The `Atmosphere` class, with air density, the wind profile and the physical constants |
 | `src/mission_control.h` | **you create, week 10 (hard)** | `MissionControl`, which counts the rockets still alive |
-| `src/engine.h/.cpp` | **you create, week 8 (medium)** | The `Engine` base class with a solid motor and a liquid engine. Week 10 adds the `makeEngine` factory |
-| `src/force.h/.cpp` | **you create, week 8 (hard)** | The `Force` base class with gravity, thrust and drag |
+| `src/engine.h/.cpp` | **you create, week 8 (medium)** | The `Engine` base class with a solid motor and a liquid engine. Week 10 adds the `makeEngine` factory, week 11 (hard) adds `canThrottle()` |
+| `src/force.h/.cpp` | **you create, week 8 (hard)** | The `Force` base class with gravity, thrust and drag. Week 11 (hard) adds `loadForces` |
+| `src/errors.h` | **you create, week 11 (medium)** | The exception types `LaunchFileError` and `RocketSpecError` (and `FormatError` in the hard tier) |
 | `src/simulation.h` | given | `FlightStats`, `SimSettings`, `simulate` |
-| `src/simulation.cpp` | partly given | The loop is written, telemetry and stats are TODO. Week 9 finds the stats with `<algorithm>` calls after the loop |
-| `src/telemetry.h/.cpp` | **you create, week 7 (hard)** | The telemetry log and the CSV writer. Week 9 replaces the log with a `std::vector<Sample>` |
-| `src/config.h/.cpp` | **TODO week 7 (hard)** | Reads `launch.txt`. Week 9 adds `stage =` lines, week 10 adds the `engine =` line |
+| `src/simulation.cpp` | partly given | The loop is written, telemetry and stats are TODO. Week 9 finds the stats with `<algorithm>` calls after the loop. Week 11 (hard) passes in the force list from `main` |
+| `src/telemetry.h/.cpp` | **you create, week 7 (hard)** | The telemetry log and the CSV writer. Week 9 replaces the log with a `std::vector<Sample>`. Week 11 adds `operator<<` and `operator>>` for `Sample` |
+| `src/config.h/.cpp` | **TODO week 7 (hard)** | Reads `launch.txt`. Week 9 adds `stage =` lines, week 10 adds the `engine =` line. Week 11 rewrites it with `istringstream`, makes it throw, and adds `save` and `load` |
 | `src/plot.h/.cpp` | given, complete | `Plot` class: SVG output and the ASCII preview |
 | `src/plot_window.cpp` | given, complete | The live window (SFML); `Plot::show()` |
 | `assets/` | given | Fonts for the window |
-| `launch.txt` | given | Example launch file. Copy it to make more rockets for the week 9 fleet |
+| `launch.txt` | given | Example launch file. Copy it to make more rockets for the week 9 fleet, and a broken one for week 11 |
+| `forces.txt` | **you create, week 11 (hard)** | The list of forces, one per line, read with `--forces` |
 
 Every `.cpp` file in `src/` is compiled automatically. When you add a new file,
 re-run `cmake -B build` once (in CLion: right-click `CMakeLists.txt` →
